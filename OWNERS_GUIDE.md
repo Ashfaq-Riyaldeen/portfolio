@@ -27,6 +27,15 @@ using live database content or a local/fallback snapshot.
    Every project card keeps the same generated design. YouTube demo videos are
    also supported. Wait for uploads to finish, then save the project.
 
+### Manage open source contributions
+In admin, select **Open Source Projects**, then *Add open source project* or edit an existing entry.
+Edit the summary, highlights (one per line), HTML contribution details, evidence links,
+and verification date. The first three highlights appear on the homepage; all appear
+on the detail page at /open-source/<slug>. Keep **Published** off while drafting.
+Reorder entries in the collection, and show/hide or move the section under **Sections**.
+The hero button, navigation and footer follow section visibility automatically.
+PR statuses are maintained manually: preserve pending versus merged distinctions.
+
 ### Write a blog post
 Admin → **Blog** → *Add post*. Either write the post in the **Content** box
 (HTML — wrap paragraphs in `<p>…</p>`) or leave it empty and paste a Medium /
@@ -46,7 +55,7 @@ shows these as compact category cards with skill chips. Reorder the categories
 to change their display order; percentage ratings are not used.
 
 ### Show, hide, or reorder sections
-Admin → **Sections**. Toggle any of the 20 sections on/off and drag to reorder,
+Admin → **Sections**. Toggle any section on/off and drag to reorder,
 then press *Save changes*. The homepage, navigation, and footer follow this order.
 Hidden or empty sections do not appear in navigation. Use *View section* to open
 the section on the public site after saving.

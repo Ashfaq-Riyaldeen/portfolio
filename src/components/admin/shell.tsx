@@ -15,6 +15,7 @@ const MANAGE_NAV = [
 const CONTENT_NAV = [
   { href: "/admin/profile", label: "Profile" },
   { href: "/admin/c/projects", label: "Projects" },
+  { href: "/admin/c/open-source-projects", label: "Open Source Projects" },
   { href: "/admin/c/blogs", label: "Blog" },
   { href: "/admin/c/education", label: "Education" },
   { href: "/admin/c/skills", label: "Skills" },

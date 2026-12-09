@@ -13,6 +13,7 @@ export type SectionKey =
   | "education"
   | "skills"
   | "projects"
+  | "open-source"
   | "publications"
   | "experience"
   | "certifications"
@@ -104,6 +105,22 @@ export interface Project {
   githubUrl: string | null;
   liveUrl: string | null;
   featured: boolean;
+  published: boolean;
+}
+
+export interface OpenSourceProject {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Curated HTML with repository context, personal contributions and PR evidence. */
+  description: string;
+  highlights: string[];
+  repoUrl: string;
+  contributionsUrl: string;
+  websiteUrl: string | null;
+  forkUrl: string | null;
+  /** Source precision is preserved; no day is invented for month-only dates. */
+  lastVerified: string;
   published: boolean;
 }
 
@@ -215,6 +232,7 @@ export interface SiteContent {
   education: EducationEntry[];
   skillCategories: SkillCategory[];
   projects: Project[];
+  openSourceProjects: OpenSourceProject[];
   publications: Publication[];
   experience: ExperienceEntry[];
   certifications: Certification[];

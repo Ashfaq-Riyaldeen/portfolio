@@ -98,3 +98,17 @@ admin. Legacy skill icon/level data is preserved but not displayed as percentage
 Pushed commits deploy automatically via Vercel. Required env vars are listed
 in `.env.example`; `RESEND_API_KEY` is optional (email notifications for
 contact-form messages).
+
+### Open source contribution update (December 2026)
+
+Apply [the open-source migration](supabase/migrations/20261209_open_source_projects.sql)
+in the authenticated Supabase SQL Editor **before deploying these code changes**.
+It adds the separate collection, published-only public access, three contribution
+records, and a section after Projects while preserving existing section order.
+The revision guard protects later admin edits and deletions on reruns.
+For a fresh database, apply the schema and existing content/admin migrations first,
+then this migration. The public key cannot execute schema migrations.
+
+Use `npm run open-source:prepare` to regenerate this SQL from the curated seed.
+Use `npm run dev:content` to review it locally before applying the migration.
+In admin, Open Source Projects manages entries; Sections controls placement.

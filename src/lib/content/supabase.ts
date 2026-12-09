@@ -11,6 +11,7 @@ import type {
   LanguageEntry,
   Profile,
   Project,
+  OpenSourceProject,
   Publication,
   SectionConfig,
   SectionKey,
@@ -40,6 +41,7 @@ const SECTION_KEYS = [
   "education",
   "skills",
   "projects",
+  "open-source",
   "publications",
   "experience",
   "certifications",
@@ -142,6 +144,13 @@ interface ProjectRow {
   live_url: string | null;
   featured: boolean;
   published: boolean;
+}
+
+interface OpenSourceProjectRow {
+  slug: string; title: string; summary: string; description: string;
+  highlights: string[]; repo_url: string; contributions_url: string;
+  website_url: string | null; fork_url: string | null;
+  last_verified: string; published: boolean;
 }
 
 interface PublicationRow {
@@ -438,6 +447,7 @@ export async function fetchSiteContent(fresh = false): Promise<SiteContent> {
     education,
     skillCategories,
     projects,
+    openSourceProjects,
     publications,
     experience,
     certifications,
@@ -460,6 +470,7 @@ export async function fetchSiteContent(fresh = false): Promise<SiteContent> {
     // Explicitly require the migrated column. An older database falls back to the
     // curated snapshot as a whole, rather than mixing old and refreshed content.
     list<ProjectRow>(db.from("projects").select("*,categories").order("sort_order")),
+    list<OpenSourceProjectRow>(db.from("open_source_projects").select("*").order("sort_order")),
     list<PublicationRow>(db.from("publications").select("*").order("sort_order")),
     list<ExperienceRow>(db.from("experience").select("*").order("sort_order")),
     list<CertificationRow>(db.from("certifications").select("*").order("sort_order")),
@@ -490,6 +501,12 @@ export async function fetchSiteContent(fresh = false): Promise<SiteContent> {
     education: education.map(mapEducation),
     skillCategories: skillCategories.map(mapSkillCategory),
     projects: projects.map(mapProject),
+    openSourceProjects: openSourceProjects.map((r): OpenSourceProject => ({
+      slug: r.slug, title: r.title, summary: r.summary, description: r.description,
+      highlights: r.highlights ?? [], repoUrl: r.repo_url, contributionsUrl: r.contributions_url,
+      websiteUrl: r.website_url, forkUrl: r.fork_url, lastVerified: r.last_verified,
+      published: r.published,
+    })),
     publications: publications.map(mapPublication),
     experience: experience.map(mapExperience),
     certifications: certifications.map(mapCertification),

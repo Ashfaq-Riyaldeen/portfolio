@@ -18,8 +18,8 @@ function loadSource(file, mocks, cache = new Map()) {
     fileName: file,
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
-  const module = { exports: {} };
-  cache.set(file, module.exports);
+  const loadedModule = { exports: {} };
+  cache.set(file, loadedModule.exports);
   const localRequire = (name) => {
     if (name in mocks) return mocks[name];
     if (name.startsWith("@/") || name.startsWith(".")) {
@@ -29,9 +29,63 @@ function loadSource(file, mocks, cache = new Map()) {
     }
     return require(name);
   };
-  new Function("require", "module", "exports", code)(localRequire, module, module.exports);
-  return module.exports;
+  new Function("require", "module", "exports", code)(localRequire, loadedModule, loadedModule.exports);
+  return loadedModule.exports;
 }
+
+test("open source detail pages render evidence, metadata and missing-entry 404s", async () => {
+  let project = { ...seed.openSourceProjects[0] };
+  const page = loadSource("src/app/(public)/open-source/[slug]/page.tsx", {
+    "@/lib/content": { getOpenSourceProject: async () => project, getOpenSourceProjects: async () => project ? [project] : [] },
+    "next/navigation": { notFound: () => { throw new Error("404"); } },
+  });
+  const props = { params: Promise.resolve({ slug: project.slug }) };
+  const html = renderToStaticMarkup(await page.default(props));
+  assert.ok(html.includes(project.title) && html.includes(project.repoUrl));
+  assert.ok(html.includes("#461") && html.includes("awaiting maintainer review/merge"));
+  assert.ok(html.includes(project.lastVerified));
+  assert.equal((await page.generateMetadata(props)).alternates.canonical, "/open-source/" + project.slug);
+  assert.deepEqual(await page.generateStaticParams(), [{ slug: project.slug }]);
+  project = null;
+  await assert.rejects(page.default(props), /404/);
+  assert.deepEqual(await page.generateMetadata(props), {});
+});
+
+test("open source getters filter drafts, including direct slug access", async () => {
+  const local = structuredClone(seed);
+  local.openSourceProjects[0].published = false;
+  const getters = loadSource("src/lib/content/index.ts", {
+    "./seed": { seed: local },
+    "./supabase": { fetchSiteContent: async () => local },
+    react: { cache: fn => fn },
+  });
+  assert.equal((await getters.getOpenSourceProjects()).length, 2);
+  assert.equal(await getters.getOpenSourceProject(local.openSourceProjects[0].slug), null);
+  assert.equal(await getters.getOpenSourceProject("missing"), null);
+});
+
+test("hero open source CTA follows section availability", async () => {
+  let visible = true;
+  const { Hero } = loadSource("src/components/sections/hero.tsx", {
+    "@/lib/content": { getProfile: async () => seed.profile, getVisibleSections: async () => seed.sections.filter(s => visible || s.key !== "open-source") },
+    "./hero-client": { HeroClient: () => null },
+  });
+  assert.equal((await Hero()).props.openSourceHref, "#open-source");
+  visible = false;
+  assert.equal((await Hero()).props.openSourceHref, null);
+});
+
+test("open source admin edits use the declared table, ignore extra fields and publish only authenticated saves", async () => {
+  let fixture = actionFixture();
+  let actions = loadSource("src/app/admin/(panel)/c/actions.ts", fixture.mocks);
+  assert.deepEqual(await actions.saveCollectionItem("open-source-projects", "existing", { title: "Updated", published: false, unrelated: "ignored" }), {});
+  assert.deepEqual(fixture.writes[0], { table: "open_source_projects", values: { title: "Updated", published: false } });
+  assert.equal(fixture.published(), 1);
+  fixture = actionFixture({ signedIn: false });
+  actions = loadSource("src/app/admin/(panel)/c/actions.ts", fixture.mocks);
+  assert.match((await actions.saveCollectionItem("open-source-projects", "existing", { title: "No" })).error, /Not signed in/);
+  assert.equal(fixture.writes.length, 0);
+});
 
 test("project details render supplied media and remove the entire empty media area", async () => {
   let project = { ...seed.projects[0] };

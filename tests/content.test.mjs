@@ -8,6 +8,33 @@ import { formatMonth } from "../src/lib/utils.ts";
 import { statNumberFormat } from "../src/lib/content/stat-format.ts";
 import { visibleSections } from "../src/lib/content/sections.ts";
 
+test("open source content preserves contribution evidence and independent visibility", () => {
+  assert.equal(seed.projects.length, 20);
+  assert.equal(seed.openSourceProjects.length, 3);
+  assert.equal(new Set(seed.openSourceProjects.map(p => p.slug)).size, 3);
+  const content = structuredClone(seed);
+  const keys = () => visibleSections(content).map(s => s.key);
+  assert.equal(keys()[keys().indexOf("projects") + 1], "open-source");
+  content.openSourceProjects.forEach(p => { p.published = false; });
+  assert.ok(!keys().includes("open-source"));
+  assert.ok(keys().includes("projects"));
+  content.openSourceProjects[0].published = true;
+  assert.ok(keys().includes("open-source"));
+  content.sections.find(s => s.key === "open-source").visible = false;
+  assert.ok(!keys().includes("open-source"));
+  for (const [index, count] of [10, 10, 5].entries()) {
+    const project = seed.openSourceProjects[index];
+    assert.match(project.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal((project.description.match(/\/pull\/\d+/g) ?? []).length, count);
+    assert.equal(new URL(project.repoUrl).hostname, "github.com");
+    assert.equal(new URL(project.contributionsUrl).hostname, "github.com");
+    assert.ok(project.highlights.length >= 3);
+  }
+  for (const [index, pr] of [[0, 461], [2, 42]]) {
+    assert.match(seed.openSourceProjects[index].description, new RegExp("#" + pr + "[^<]*</a> <strong>Implemented; awaiting"));
+  }
+});
+
 test("section navigation follows saved order and excludes hidden, empty, and draft-only content", () => {
   const content = structuredClone(seed);
   content.sections.forEach((s) => { s.visible = ["about", "projects", "blogs", "contact", "resume", "faq"].includes(s.key); });

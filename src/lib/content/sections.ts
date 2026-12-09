@@ -6,6 +6,7 @@ export function sectionHasContent(key: SectionKey, content: SiteContent): boolea
     case "hero": case "about": case "contact": return true;
     case "resume": return Boolean(content.profile.resumeUrl);
     case "projects": return content.projects.some((project) => project.published);
+    case "open-source": return content.openSourceProjects.some((project) => project.published);
     case "blogs": return content.blogPosts.some((post) => post.published);
     case "skills": return content.skillCategories.length > 0;
     case "coding-profiles": return content.codingProfiles.length > 0;

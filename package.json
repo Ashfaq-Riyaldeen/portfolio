@@ -20,7 +20,9 @@
     "test:admin": "node --experimental-strip-types tests/admin-and-media.test.mjs",
     "test:preview": "node --experimental-strip-types tests/preview.test.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "open-source:prepare": "node --experimental-strip-types scripts/prepare-open-source-update.mjs",
+    "test:open-source:migration": "node --experimental-strip-types tests/open-source-migration.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

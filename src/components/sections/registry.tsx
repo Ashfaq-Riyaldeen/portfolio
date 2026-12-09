@@ -12,6 +12,7 @@ import { Faq } from "./faq";
 import { Gallery } from "./gallery";
 import { Hero } from "./hero";
 import { Languages } from "./languages";
+import { OpenSource } from "./open-source";
 import { Projects } from "./projects";
 import { Publications } from "./publications";
 import { Resume } from "./resume";
@@ -36,6 +37,7 @@ export const sectionRegistry: Record<SectionKey, SectionComponent> = {
   education: Education,
   skills: Skills,
   projects: Projects,
+  "open-source": OpenSource,
   publications: Publications,
   experience: Experience,
   certifications: Certifications,

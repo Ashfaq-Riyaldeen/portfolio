@@ -14,6 +14,7 @@ import type {
   LanguageEntry,
   Profile,
   Project,
+  OpenSourceProject,
   Publication,
   SectionConfig,
   Service,
@@ -100,6 +101,14 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getProject(slug: string): Promise<Project | null> {
   return (await getProjects()).find((p) => p.slug === slug) ?? null;
+}
+
+export async function getOpenSourceProjects(): Promise<OpenSourceProject[]> {
+  return (await content()).openSourceProjects.filter((project) => project.published);
+}
+
+export async function getOpenSourceProject(slug: string): Promise<OpenSourceProject | null> {
+  return (await getOpenSourceProjects()).find((project) => project.slug === slug) ?? null;
 }
 
 export async function getPublications(): Promise<Publication[]> {

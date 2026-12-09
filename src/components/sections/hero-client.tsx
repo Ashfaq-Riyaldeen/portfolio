@@ -23,9 +23,10 @@ const container: Variants = {
  */
 const SCRAMBLE_CHARS = "01_/#$*+";
 
-export function HeroClient({ profile, projectsHref, nextSection }: {
+export function HeroClient({ profile, projectsHref, openSourceHref, nextSection }: {
   profile: Profile;
   projectsHref: string;
+  openSourceHref: string | null;
   nextSection: { id: string; label: string } | null;
 }) {
   const reduce = useReducedMotion();
@@ -273,6 +274,12 @@ export function HeroClient({ profile, projectsHref, nextSection }: {
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </a>
             </Magnetic>
+            {openSourceHref && <Magnetic>
+              <a href={openSourceHref} className="glass flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-foreground transition-colors hover:bg-white/10">
+                Open Source Projects
+                <ArrowRight className="size-4" />
+              </a>
+            </Magnetic>}
             {profile.resumeUrl && <Magnetic>
               <a
                 href={profile.resumeUrl}

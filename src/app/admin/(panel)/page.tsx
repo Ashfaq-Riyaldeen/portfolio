@@ -23,6 +23,7 @@ export default async function AdminDashboard() {
 
   const [
     projects,
+    openSourceProjects,
     posts,
     certifications,
     achievements,
@@ -33,6 +34,7 @@ export default async function AdminDashboard() {
     unread,
   ] = await Promise.all([
     tableCount(db, "projects"),
+    tableCount(db, "open_source_projects"),
     tableCount(db, "blog_posts"),
     tableCount(db, "certifications"),
     tableCount(db, "achievements"),
@@ -45,6 +47,7 @@ export default async function AdminDashboard() {
 
   const cards = [
     { label: "Projects", value: projects },
+    { label: "Open Source Projects", value: openSourceProjects },
     { label: "Blog posts", value: posts },
     { label: "Certifications", value: certifications },
     { label: "Achievements", value: achievements },
@@ -110,6 +113,12 @@ export default async function AdminDashboard() {
           className="rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-shadow hover:shadow-primary/45"
         >
           Add a project
+        </Link>
+        <Link
+          href="/admin/c/open-source-projects/new"
+          className="glass rounded-xl px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-white/8"
+        >
+          Add open source project
         </Link>
         <Link
           href="/admin/profile"

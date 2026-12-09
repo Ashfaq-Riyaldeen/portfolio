@@ -132,6 +132,24 @@ export const SINGLETONS: Record<string, { table: string; label: string; descript
 
 export const COLLECTIONS: CollectionDef[] = [
   {
+    key: "open-source-projects", table: "open_source_projects", label: "Open Source Projects", itemLabel: "open source project",
+    description: "Your contributions to upstream projects, with PR evidence and publishing controls.",
+    titleField: "title", subtitleField: "slug", reorderable: true, orderBy: bySortOrder,
+    fields: [
+      { name: "title", label: "Project name", type: "text", required: true },
+      { name: "slug", label: "Slug", type: "text", required: true, hint: "URL: /open-source/<slug>; lowercase letters, numbers and hyphens." },
+      { name: "summary", label: "Summary", type: "textarea", rows: 3, required: true },
+      { name: "highlights", label: "Contribution highlights", type: "list", hint: "One per line. The first three appear on the homepage." },
+      { name: "description", label: "Contribution details (HTML)", type: "html", rows: 18, hint: "Repository context, personal work and PR evidence. Preserve pending versus merged distinctions." },
+      { name: "repo_url", label: "Upstream repository URL", type: "text", required: true },
+      { name: "contributions_url", label: "Contribution history URL", type: "text", required: true },
+      { name: "website_url", label: "Website / documentation URL", type: "text", emptyToNull: true },
+      { name: "fork_url", label: "Your fork URL", type: "text", emptyToNull: true },
+      { name: "last_verified", label: "Evidence last verified", type: "text", hint: "Preserve source precision, e.g. 5 Dec 2026 or Dec 2026. Update after checking evidence." },
+      { name: "published", label: "Published (visible to visitors)", type: "boolean" },
+    ],
+  },
+  {
     key: "projects", table: "projects", label: "Projects", itemLabel: "project",
     description: "Your project showcase: drafts stay hidden until published.",
     titleField: "title", subtitleField: "slug",

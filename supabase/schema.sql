@@ -241,6 +241,33 @@ begin
   end loop;
 end $$;
 
+-- Open source contributions: independent from personal projects.
+create table if not exists public.open_source_projects (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  title text not null,
+  summary text not null default '',
+  description text not null default '',
+  highlights text[] not null default '{}',
+  repo_url text not null,
+  contributions_url text not null,
+  website_url text,
+  fork_url text,
+  last_verified text not null default '',
+  published boolean not null default false,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table public.open_source_projects enable row level security;
+drop policy if exists "Public read published" on public.open_source_projects;
+create policy "Public read published" on public.open_source_projects
+  for select to anon using (published);
+drop policy if exists "Admin full access" on public.open_source_projects;
+create policy "Admin full access" on public.open_source_projects
+  for all to authenticated using (true) with check (true);
+grant select on public.open_source_projects to anon;
+grant select, insert, update, delete on public.open_source_projects to authenticated;
+
 -- Drafts stay hidden: visitors only see published projects/posts.
 alter table public.projects enable row level security;
 drop policy if exists "Public read published" on public.projects;
@@ -292,3 +319,5 @@ create policy "Admin delete portfolio files" on storage.objects
 -- After this schema, apply migrations/20261121_refresh_portfolio.sql.
 -- Then apply migrations/20261121_admin_controls.sql for section layout saves.
 -- No fictional starter records are inserted.
+
+-- Finally apply migrations/20261209_open_source_projects.sql for contribution content.

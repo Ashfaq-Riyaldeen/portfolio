@@ -9,6 +9,22 @@ const get = (route, options = {}) => fetch(base + route, {...options, signal:Abo
 const home = await get("/");
 assert.equal(home.status, 200);
 const html = await home.text();
+const openSourceSection = html.match(/<section id="open-source"[\s\S]*?<\/section>/)?.[0];
+assert.ok(openSourceSection, "Open source section is rendered");
+assert.equal((openSourceSection.match(/<article\b/g) ?? []).length, 3);
+assert.ok(html.includes('href="#open-source"'));
+for (const project of seed.openSourceProjects) {
+  assert.ok(openSourceSection.includes(project.title));
+  const detail = await get("/open-source/" + project.slug);
+  assert.equal(detail.status, 200);
+  const detailHtml = await detail.text();
+  assert.ok(detailHtml.includes(project.title) && detailHtml.includes(project.repoUrl));
+  assert.ok(detailHtml.includes(project.lastVerified));
+}
+assert.equal((await get("/open-source/unknown-contribution")).status, 404);
+const openSourceSitemap = await (await get("/sitemap.xml")).text();
+for (const project of seed.openSourceProjects) assert.ok(openSourceSitemap.includes("/open-source/" + project.slug));
+console.log("Open source: hero link, three cards, detail pages, sitemap and unknown-slug 404 passed.");
 assert.ok(html.includes("<title>Ashfaq Riyaldeen</title>"));
 const highlights = html.match(/<section id="stats"[\s\S]*?<\/section>/)?.[0] ?? "";
 assert.equal((highlights.match(/data-highlight-card/g) ?? []).length, 3);

@@ -1,7 +1,66 @@
-import type { SiteContent } from "./types";
+import type { SiteContent, OpenSourceProject } from "./types";
+/** Curated from the supplied December 2026 contribution records. */
+const openSourceProjects: OpenSourceProject[] = [
+  {
+    "slug": "facepalm-maven-plugin",
+    "title": "Facepalm Maven Plugin",
+    "summary": "Contributions to a Maven secret-scanning tool: clearer diagnostics, stronger regression coverage, contributor integrations, and configurable reporting.",
+    "description": "<h2>Repository overview</h2><p>A Maven plugin that scans source files for secrets and credentials before they are committed, with a standalone CLI for use outside Maven projects.</p><h2>My contributions</h2><p>I contributed to this upstream project as Ashfaq-Riyaldeen, working on the improvements detailed below.</p><h2>Pull request evidence</h2><ul><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/405\">#405: Explain scoring adjustments</a> <strong>Merged</strong>. Recorded ordered risk and confidence adjustments in findings, console output and JSON reports.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/406\">#406: Property-based extraction and scoring tests</a> <strong>Merged</strong>. Added four bounded, reproducible jqwik properties for masking, line endings, line mapping and scoring bounds.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/412\">#412: Opt-in failure on scan errors</a> <strong>Merged</strong>. Collected scan errors and surfaced actionable build failures when strict handling is enabled.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/415\">#415: Additive custom detectors</a> <strong>Merged</strong>. Extended Maven configuration and registry resolution to support custom patterns alongside built-in detectors.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/419\">#419: Scanner architecture documentation</a> <strong>Merged</strong>. Documented scanner architecture and key implementation decisions for contributors.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/431\">#431: Pre-commit framework integration</a> <strong>Merged</strong>. Added a pre-commit hook with wrapper behavior and regression coverage.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/432\">#432: JBang CLI execution</a> <strong>Merged</strong>. Enabled running the standalone scanner with JBang.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/433\">#433: Complete CLI release assets</a> <strong>Merged</strong>. Improved release automation for complete, resumable standalone CLI assets.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/460\">#460: Opt-in reactor-module exclusions</a> <strong>Merged</strong>. Added configurable module exclusions for Maven reactor scans.</li><li><a href=\"https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pull/461\">#461: Selectable HTML and SARIF reports</a> <strong>Implemented; awaiting maintainer review/merge</strong>. Implemented selectable report formats and addressed the recorded review feedback.</li></ul><p>Statuses reflect the supplied contribution record, last verified 5 Dec 2026.</p>",
+    "highlights": [
+      "Made scoring adjustments explainable in console and JSON findings.",
+      "Added reproducible property tests and stricter scan-error handling.",
+      "Delivered pre-commit, JBang, and resumable CLI release integrations.",
+      "Added reactor-module exclusions; implemented HTML and SARIF reporting awaiting merge."
+    ],
+    "repoUrl": "https://github.com/nikolas-charalambidis/facepalm-maven-plugin",
+    "contributionsUrl": "https://github.com/nikolas-charalambidis/facepalm-maven-plugin/pulls?q=is%3Apr+is%3Amerged+author%3AAshfaq-Riyaldeen",
+    "websiteUrl": "https://www.nikolas-charalambidis.com/facepalm-maven-plugin/",
+    "forkUrl": "https://github.com/Ashfaq-Riyaldeen/facepalm-maven-plugin",
+    "lastVerified": "5 Dec 2026",
+    "published": true
+  },
+  {
+    "slug": "jvm-mcp",
+    "title": "JVM-MCP",
+    "summary": "Contributions to live JVM diagnostics for AI assistants, improving Spring inspection, PostgreSQL analysis, transport reliability, and installer safety.",
+    "description": "<h2>Repository overview</h2><p>A Java diagnostic tool that gives AI assistants live insight into JVM memory, threads and application behavior through MCP and a terminal CLI, without modifying the target application.</p><h2>My contributions</h2><p>I contributed to this upstream project as Ashfaq-Riyaldeen, working on the improvements detailed below.</p><h2>Pull request evidence</h2><ul><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/322\">#322: Validate Actuator probe URLs</a> <strong>Merged</strong>. Rejected invalid URLs explicitly, normalized trailing slashes and surfaced concise CLI validation errors.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/323\">#323: Unify heap histogram fallbacks</a> <strong>Merged</strong>. Aligned Attach and JMX fallback behavior for heap histogram retrieval.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/324\">#324: Preserve in-flight MCP responses</a> <strong>Merged</strong>. Improved stdio transport shutdown and correlated internal errors with the correct request.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/327\">#327: Resolve PostgreSQL foreign-key table names</a> <strong>Merged</strong>. Resolved referenced table names through pg_class rather than conflating constraint and table names.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/330\">#330: Harden Unix installation</a> <strong>Merged</strong>. Handled checksum verification and unsafe archive paths in the installer.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/331\">#331: Aggregate visible PostgreSQL column counts</a> <strong>Merged</strong>. Corrected aggregation of visible columns for PostgreSQL schema diagnostics.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/332\">#332: Rank slow queries by total execution time</a> <strong>Merged</strong>. Improved PostgreSQL query diagnostics by ordering slow-query results by total execution time.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/388\">#388: Match glob wildcards across line breaks</a> <strong>Merged</strong>. Fixed Spring bean glob matching for names containing line breaks.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/399\">#399: Detect relative framework JAR paths</a> <strong>Merged</strong>. Improved framework detection without relying on the target process working directory.</li><li><a href=\"https://github.com/oscarbol09/jvm-mcp/pull/404\">#404: Reduce missing-index false positives</a> <strong>Merged</strong>. Refined PostgreSQL missing-index heuristics to avoid unsupported recommendations.</li></ul><p>Statuses reflect the supplied contribution record, last verified 5 Dec 2026.</p>",
+    "highlights": [
+      "Improved JVM heap inspection and Spring bean discovery.",
+      "Corrected PostgreSQL diagnostics, query ranking and index recommendations.",
+      "Strengthened transport error handling and Unix installer safety.",
+      "Delivered regression tests, documentation and review-driven fixes across ten merged PRs."
+    ],
+    "repoUrl": "https://github.com/oscarbol09/jvm-mcp",
+    "contributionsUrl": "https://github.com/oscarbol09/jvm-mcp/pulls?q=is%3Apr+is%3Amerged+author%3AAshfaq-Riyaldeen",
+    "websiteUrl": "https://github.com/oscarbol09/jvm-mcp#readme",
+    "forkUrl": "https://github.com/Ashfaq-Riyaldeen/jvm-mcp",
+    "lastVerified": "5 Dec 2026",
+    "published": true
+  },
+  {
+    "slug": "spring-transactional-outbox",
+    "title": "Spring Transactional Outbox",
+    "summary": "Contributions to a Spring Boot outbox/inbox example, covering API documentation, build validation, contributor configuration, and service observability.",
+    "description": "<h2>Repository overview</h2><p>An example of reliable communication between Spring Boot services using transactional outbox/inbox patterns, PostgreSQL and Kafka. Business data and outbox records commit together; asynchronous publication and inbox deduplication handle retries.</p><h2>My contributions</h2><p>I contributed to this upstream project as Ashfaq-Riyaldeen, working on the improvements detailed below.</p><h2>Pull request evidence</h2><ul><li><a href=\"https://github.com/dmitriy-iliyov/spring-transactional-outbox/pull/38\">#38: Repository-wide EditorConfig</a> <strong>Merged</strong>. Added shared encoding, whitespace, indentation and platform-specific line-ending settings.</li><li><a href=\"https://github.com/dmitriy-iliyov/spring-transactional-outbox/pull/40\">#40: Document order creation rate limits</a> <strong>Merged</strong>. Documented the existing HTTP 429 response and Retry-After header, with generated OpenAPI regression tests.</li><li><a href=\"https://github.com/dmitriy-iliyov/spring-transactional-outbox/pull/41\">#41: Enforce Java 21 and Maven 3.9</a> <strong>Merged</strong>. Bound inherited Maven Enforcer checks to validate so unsupported toolchains fail early.</li><li><a href=\"https://github.com/dmitriy-iliyov/spring-transactional-outbox/pull/42\">#42: Build and Git information on Actuator</a> <strong>Implemented; awaiting upstream merge</strong>. Implemented build metadata and Git information for both services, with configuration, documentation and tests.</li><li><a href=\"https://github.com/dmitriy-iliyov/spring-transactional-outbox/pull/43\">#43: Complete notification API documentation</a> <strong>Merged</strong>. Completed notification API contracts, response examples and documentation tests.</li></ul><p>Statuses reflect the supplied contribution record, last verified Dec 2026.</p>",
+    "highlights": [
+      "Documented order rate limits, retry guidance and notification API responses.",
+      "Enforced minimum Java and Maven versions early in the build.",
+      "Added consistent repository-wide editor configuration.",
+      "Implemented build and Git information on Actuator endpoints; upstream merge remains pending in the supplied record."
+    ],
+    "repoUrl": "https://github.com/dmitriy-iliyov/spring-transactional-outbox",
+    "contributionsUrl": "https://github.com/dmitriy-iliyov/spring-transactional-outbox/pulls?q=is%3Apr+state%3Amerged+author%3AAshfaq-Riyaldeen",
+    "websiteUrl": "https://github.com/dmitriy-iliyov/spring-transactional-outbox#readme",
+    "forkUrl": "https://github.com/Ashfaq-Riyaldeen/spring-transactional-outbox",
+    "lastVerified": "Dec 2026",
+    "published": true
+  }
+];
+
 
 /** Curated from the supplied November 2026 records. Also used by the content migration. */
 export const seed: SiteContent = {
+  openSourceProjects,
   "profile": {
     "name": "Ashfaq Riyaldeen",
     "roles": [
@@ -87,109 +146,116 @@ export const seed: SiteContent = {
       "sortOrder": 5
     },
     {
+      "key": "open-source",
+      "title": "Open Source Projects",
+      "navLabel": "Open Source",
+      "visible": true,
+      "sortOrder": 6
+    },
+    {
       "key": "skills",
       "title": "Technical Skills",
       "navLabel": "Skills",
       "visible": true,
-      "sortOrder": 6
+      "sortOrder": 7
     },
     {
       "key": "publications",
       "title": "Research",
       "navLabel": "Research",
       "visible": true,
-      "sortOrder": 7
+      "sortOrder": 8
     },
     {
       "key": "education",
       "title": "Education",
       "navLabel": "Education",
       "visible": true,
-      "sortOrder": 8
+      "sortOrder": 9
     },
     {
       "key": "certifications",
       "title": "Certifications",
       "navLabel": "Certifications",
       "visible": true,
-      "sortOrder": 9
+      "sortOrder": 10
     },
     {
       "key": "achievements",
       "title": "Awards & Competitions",
       "navLabel": "Awards",
       "visible": true,
-      "sortOrder": 10
+      "sortOrder": 11
     },
     {
       "key": "resume",
       "title": "Resume / CV",
       "navLabel": "Resume",
       "visible": true,
-      "sortOrder": 11
+      "sortOrder": 12
     },
     {
       "key": "volunteering",
       "title": "Leadership & Volunteering",
       "navLabel": "Leadership",
       "visible": true,
-      "sortOrder": 12
+      "sortOrder": 13
     },
     {
       "key": "languages",
       "title": "Languages",
       "navLabel": "Languages",
       "visible": true,
-      "sortOrder": 13
+      "sortOrder": 14
     },
     {
       "key": "coding-profiles",
       "title": "GitHub & Coding Profiles",
       "navLabel": "Profiles",
       "visible": true,
-      "sortOrder": 14
+      "sortOrder": 15
     },
     {
       "key": "blogs",
       "title": "Technical Blogs",
       "navLabel": "Blog",
       "visible": false,
-      "sortOrder": 15
+      "sortOrder": 16
     },
     {
       "key": "testimonials",
       "title": "Testimonials",
       "navLabel": "Testimonials",
       "visible": false,
-      "sortOrder": 16
+      "sortOrder": 17
     },
     {
       "key": "gallery",
       "title": "Gallery",
       "navLabel": "Gallery",
       "visible": false,
-      "sortOrder": 17
+      "sortOrder": 18
     },
     {
       "key": "services",
       "title": "Services",
       "navLabel": "Services",
       "visible": false,
-      "sortOrder": 18
+      "sortOrder": 19
     },
     {
       "key": "faq",
       "title": "FAQ",
       "navLabel": "FAQ",
       "visible": false,
-      "sortOrder": 19
+      "sortOrder": 20
     },
     {
       "key": "contact",
       "title": "Contact",
       "navLabel": "Contact",
       "visible": true,
-      "sortOrder": 20
+      "sortOrder": 21
     }
   ],
   "stats": [

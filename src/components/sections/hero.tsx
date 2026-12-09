@@ -7,6 +7,7 @@ export async function Hero() {
   return <HeroClient
     profile={profile}
     projectsHref={sections.some((section) => section.key === "projects") ? "#projects" : "/projects"}
+    openSourceHref={sections.some((section) => section.key === "open-source") ? "#open-source" : null}
     nextSection={nextSection ? { id: nextSection.key, label: nextSection.navLabel } : null}
   />;
 }
