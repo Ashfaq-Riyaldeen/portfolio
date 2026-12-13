@@ -1347,75 +1347,76 @@ export const seed: SiteContent = {
   ],
   "certifications": [
     {
-      "title": "Java Spring Framework, Spring Boot and Spring AI: Gen AI",
-      "issuer": "Telusko",
+      "title": "Introduction to LangGraph - Python",
+      "issuer": "LangChain",
       "issueDate": "",
-      "credentialId": null,
+      "credentialId": "m7zmkbagom",
+      "credentialUrl": "https://academy.langchain.com/certificates/m7zmkbagom",
+      "fileUrl": null,
+      "skills": [
+        "LangGraph",
+        "Python"
+      ]
+    },
+    {
+      "title": "Java Spring Framework, Spring Boot, Spring AI - Gen AI",
+      "issuer": "TELUSKO",
+      "issueDate": "",
+      "credentialId": "UC-7c8c541e-a105-4b11-9cc2-f6bbff5e8127",
       "credentialUrl": "https://www.udemy.com/certificate/UC-7c8c541e-a105-4b11-9cc2-f6bbff5e8127/",
       "fileUrl": null,
       "skills": [
         "Java",
+        "Maven",
         "Spring Boot",
         "Spring AI"
       ]
     },
     {
-      "title": "Git and GitHub",
-      "issuer": "Google",
+      "title": "The OWASP API Security",
+      "issuer": "ISC2",
       "issueDate": "",
-      "credentialId": null,
-      "credentialUrl": "https://www.coursera.org/account/accomplishments/verify/4M0DTDRDNHE1",
+      "credentialId": "3f24eea50104449dc0312313580516fc740e5c17bb7c3ff0472cf9c00758d460",
+      "credentialUrl": "https://www.linkedin.com/learning/certificates/3f24eea50104449dc0312313580516fc740e5c17bb7c3ff0472cf9c00758d460?trk=share_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3B3nfd6kyIRMaUllnjUy6TDg%3D%3D",
       "fileUrl": null,
       "skills": [
-        "Git",
-        "GitHub"
+        "OWASP",
+        "API Security"
       ]
     },
     {
-      "title": "Python for Beginners",
-      "issuer": "University of Moratuwa",
+      "title": "Confluent Apache Kafka Fundamentals",
+      "issuer": "Confluent, an IBM Company",
       "issueDate": "",
-      "credentialId": null,
-      "credentialUrl": "https://drive.google.com/file/d/1Yux8Ui4Z8TbjY7yHd2XtikEprVBkjxRu/view",
+      "credentialId": "1162fec5-a799-4ce4-914d-591a5128ced8",
+      "credentialUrl": "https://certificates.confluent.io/1162fec5-a799-4ce4-914d-591a5128ced8#acc.xW5hLUD7",
       "fileUrl": null,
       "skills": [
-        "Python"
+        "Apache Kafka"
       ]
     },
     {
-      "title": "Python and Machine Learning",
-      "issuer": "DevTown",
+      "title": "SQL (Intermediate)",
+      "issuer": "HackerRank",
       "issueDate": "",
-      "credentialId": null,
-      "credentialUrl": "https://www.cert.devtown.in/verify/Z26T6dD",
+      "credentialId": "3c87186dd114",
+      "credentialUrl": "https://www.hackerrank.com/certificates/3c87186dd114",
       "fileUrl": null,
       "skills": [
-        "Python",
-        "Machine Learning"
+        "SQL",
+        "MySQL"
       ]
     },
     {
-      "title": "Data Science Masterclass",
-      "issuer": "Samadhi Chathuranga",
+      "title": "AI/ML Engineer - Stage 3",
+      "issuer": "SLIIT",
       "issueDate": "",
-      "credentialId": null,
-      "credentialUrl": "https://drive.google.com/file/d/1HYmuU5DHJIohzWtpJqCJtjKWVzCxw5iJ/view",
+      "credentialId": "s4kyfqzlou",
+      "credentialUrl": "https://code.sliit.org/certificates/s4kyfqzlou",
       "fileUrl": null,
       "skills": [
-        "Data Science",
-        "Python"
-      ]
-    },
-    {
-      "title": "GIT for Beginners",
-      "issuer": "KodeKloud",
-      "issueDate": "",
-      "credentialId": null,
-      "credentialUrl": "https://learn.kodekloud.com/learn/certificate/869eb596-21c9-46d2-b991-2d405058e6ab",
-      "fileUrl": null,
-      "skills": [
-        "Git",
-        "Version Control"
+        "Machine Learning",
+        "Support Vector Machine (SVM)"
       ]
     }
   ],

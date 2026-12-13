@@ -22,7 +22,9 @@
     "start": "next start",
     "lint": "eslint",
     "open-source:prepare": "node --experimental-strip-types scripts/prepare-open-source-update.mjs",
-    "test:open-source:migration": "node --experimental-strip-types tests/open-source-migration.test.mjs"
+    "test:open-source:migration": "node --experimental-strip-types tests/open-source-migration.test.mjs",
+    "certifications:prepare": "node --experimental-strip-types scripts/prepare-certifications-update.mjs",
+    "test:certifications:migration": "node --experimental-strip-types tests/certifications-migration.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

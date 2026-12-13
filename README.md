@@ -95,6 +95,15 @@ admin. Legacy skill icon/level data is preserved but not displayed as percentage
 
 ## Deploy
 
+### December 2026 featured certification update
+
+The homepage features six certificates in the approved order, with individual
+verification links and a link to all certifications on LinkedIn. Apply the
+[certificate content update](supabase/CERTIFICATIONS_UPDATE.md) before merging
+the feature PR; production reads Supabase rather than the local seed.
+`npm run certifications:prepare` regenerates its SQL without applying it.
+The hero's View My Work button now targets the visible Experience section.
+
 Pushed commits deploy automatically via Vercel. Required env vars are listed
 in `.env.example`; `RESEND_API_KEY` is optional (email notifications for
 contact-form messages).

@@ -6,7 +6,7 @@ export async function Hero() {
   const nextSection = sections[sections.findIndex((section) => section.key === "hero") + 1];
   return <HeroClient
     profile={profile}
-    projectsHref={sections.some((section) => section.key === "projects") ? "#projects" : "/projects"}
+    experienceHref={sections.some((section) => section.key === "experience") ? "#experience" : null}
     openSourceHref={sections.some((section) => section.key === "open-source") ? "#open-source" : null}
     nextSection={nextSection ? { id: nextSection.key, label: nextSection.navLabel } : null}
   />;
