@@ -23,9 +23,9 @@ const container: Variants = {
  */
 const SCRAMBLE_CHARS = "01_/#$*+";
 
-export function HeroClient({ profile, projectsHref, openSourceHref, nextSection }: {
+export function HeroClient({ profile, experienceHref, openSourceHref, nextSection }: {
   profile: Profile;
-  projectsHref: string;
+  experienceHref: string | null;
   openSourceHref: string | null;
   nextSection: { id: string; label: string } | null;
 }) {
@@ -265,15 +265,15 @@ export function HeroClient({ profile, projectsHref, openSourceHref, nextSection 
             custom={5}
             className="mt-10 flex flex-wrap items-center justify-center gap-4"
           >
-            <Magnetic>
+            {experienceHref && <Magnetic>
               <a
-                href={projectsHref}
+                href={experienceHref}
                 className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-7 py-3.5 font-medium text-white shadow-lg shadow-primary/25 transition-shadow hover:shadow-primary/45"
               >
                 View My Work
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </a>
-            </Magnetic>
+            </Magnetic>}
             {openSourceHref && <Magnetic>
               <a href={openSourceHref} className="glass flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-foreground transition-colors hover:bg-white/10">
                 Open Source Projects
