@@ -12,7 +12,7 @@ export function LoginForm() {
   const [state, formAction, pending] = useActionState(signIn, initialState);
 
   return (
-    <form action={formAction} className="mt-6 space-y-4">
+    <form autoComplete="off" action={formAction} className="mt-6 space-y-4">
       <div>
         <label
           htmlFor="email"
@@ -24,7 +24,7 @@ export function LoginForm() {
           id="email"
           name="email"
           type="email"
-          autoComplete="email"
+          autoComplete="off"
           required
           placeholder="you@example.com"
           className={inputClasses}
@@ -42,7 +42,7 @@ export function LoginForm() {
           id="password"
           name="password"
           type="password"
-          autoComplete="current-password"
+          autoComplete="off"
           required
           placeholder="••••••••"
           className={inputClasses}

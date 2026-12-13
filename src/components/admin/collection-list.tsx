@@ -3,9 +3,9 @@
 import { GripVertical, Pencil, Trash2 } from "lucide-react";
 import { Reorder } from "motion/react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { deleteCollectionItem, reorderCollection } from "@/app/admin/(panel)/c/actions";
+import { deleteCollectionItem, reorderCollection } from "@/app/[adminPath]/(panel)/c/actions";
 import type { CollectionDef } from "@/lib/admin/collections";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +22,7 @@ interface CollectionListProps {
 /** Item list for a collection: reorder (when allowed), edit, delete. */
 export function CollectionList({ def, rows: initial }: CollectionListProps) {
   const router = useRouter();
+  const basePath = '/' + useParams<{adminPath:string}>().adminPath;
   const [rows, setRows] = useState(initial);
   const [baseline, setBaseline] = useState(initial);
   const [status, setStatus] = useState<string | null>(null);
@@ -100,7 +101,7 @@ export function CollectionList({ def, rows: initial }: CollectionListProps) {
           ) : null}
         </div>
         <Link
-          href={`/admin/c/${def.key}/${row.id}`}
+          href={`${basePath}/c/${def.key}/${row.id}`}
           aria-label={`Edit ${String(row[def.titleField] ?? def.itemLabel)}`}
           className="rounded-lg p-2 text-muted transition-colors hover:bg-white/5 hover:text-foreground"
         >

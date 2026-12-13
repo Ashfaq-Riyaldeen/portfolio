@@ -1,57 +1,90 @@
+import { createHash } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-
-/**
- * Guards /admin: keeps the Supabase session cookie fresh, redirects
- * signed-out visitors to the login page, and signed-in ones away from it.
- * (Next 16 renamed middleware to proxy — same behaviour.)
- */
+import {
+  adminBasePath,
+  adminConfigured,
+  sessionCookieOptions,
+} from "@/lib/admin/config";
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  // No backend configured → there is no admin to protect; hide the area.
-  if (!url || !key) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
-
+  const path = request.nextUrl.pathname;
+  const base = adminBasePath();
+  if (path === "/admin" || path.startsWith("/admin/"))
+    return new NextResponse(null, { status: 404 });
+  if (!base || !(path === base || path.startsWith(base + "/")))
+    return NextResponse.next();
+  if (!adminConfigured()) return new NextResponse(null, { status: 404 });
   let response = NextResponse.next({ request });
-
-  const supabase = createServerClient(url, key, {
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) =>
-          request.cookies.set(name, value),
-        );
-        response = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
-        );
+  const client = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (entries) => {
+          entries.forEach(({ name, value }) =>
+            request.cookies.set(name, value),
+          );
+          response = NextResponse.next({ request });
+          entries.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, {
+              ...sessionCookieOptions(base),
+              ...(options.maxAge === 0 ? { maxAge: 0 } : {}),
+            }),
+          );
+        },
       },
     },
-  });
-
-  // getUser() validates the token with Supabase — never trust getSession()
-  // for access control.
+  );
   const {
     data: { user },
-  } = await supabase.auth.getUser();
-
-  const isLoginPage = request.nextUrl.pathname === "/admin/login";
-
-  if (!user && !isLoginPage) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+  } = await client.auth.getUser();
+  let active = false;
+  if (
+    user &&
+    user.id === process.env.ADMIN_USER_ID &&
+    request.cookies.get("portfolio-admin-visit")?.value
+  ) {
+    const { data: claims } = await client.auth.getClaims();
+    const service = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      { auth: { persistSession: false, autoRefreshToken: false } },
+    );
+    const { data: lease } = await service
+      .from("admin_sessions")
+      .select("last_activity_at")
+      .eq("session_id", String(claims?.claims.session_id ?? ""))
+      .eq("user_id", user.id)
+      .eq(
+        "proof_hash",
+        createHash("sha256")
+          .update(request.cookies.get("portfolio-admin-visit")!.value)
+          .digest("hex"),
+      )
+      .single();
+    active = Boolean(
+      lease && Date.now() - Date.parse(lease.last_activity_at) < 900000,
+    );
   }
-  if (user && isLoginPage) {
-    return NextResponse.redirect(new URL("/admin", request.url));
-  }
 
+  if (
+    !active &&
+    path !== base + "/login" &&
+    path !== base + "/activity" &&
+    path !== base + "/logout"
+  ) {
+    const redirect = NextResponse.redirect(
+      new URL(base + "/login", request.url),
+    );
+    response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+    response = redirect;
+  }
+  response.headers.set("Cache-Control", "private, no-store");
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
   return response;
 }
-
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

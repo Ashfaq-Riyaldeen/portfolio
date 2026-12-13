@@ -1,4 +1,5 @@
 "use client";
+import { authorizeUpload } from "@/lib/admin/uploads";
 
 import { Upload, X } from "lucide-react";
 import { useRef, useState } from "react";
@@ -17,7 +18,9 @@ async function compressIfImage(file: File): Promise<Blob> {
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bitmap.width * scale);
     canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    canvas
+      .getContext("2d")!
+      .drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob(resolve, "image/jpeg", 0.85),
     );
@@ -30,20 +33,23 @@ async function compressIfImage(file: File): Promise<Blob> {
 async function uploadFile(file: File, bucket: Bucket): Promise<string> {
   const supabase = createSupabaseBrowserClient();
   const body = await compressIfImage(file);
-  const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "");
-  const path = `${Date.now()}-${safeName || "file"}`;
-
-  const { error } = await supabase.storage.from(bucket).upload(path, body, {
-    contentType: body === file ? file.type : "image/jpeg",
-    cacheControl: "31536000",
-  });
+  const { path, token } = await authorizeUpload(bucket, file.name);
+  const { error } = await supabase.storage
+    .from(bucket)
+    .uploadToSignedUrl(path, token, body, {
+      contentType: body === file ? file.type : "image/jpeg",
+      cacheControl: "31536000",
+    });
   if (error) throw new Error(error.message);
 
   return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 
 function isImageUrl(url: string) {
-  return /\.(png|jpe?g|webp|gif|avif|svg)(\?|$)/i.test(url) || url.includes("/media/");
+  return (
+    /\.(png|jpe?g|webp|gif|avif|svg)(\?|$)/i.test(url) ||
+    url.includes("/media/")
+  );
 }
 
 interface MediaUploadProps {
@@ -54,7 +60,12 @@ interface MediaUploadProps {
 }
 
 /** Single file/image picker: drag-drop or click, preview, remove. */
-export function MediaUpload({ value, onChange, bucket = "media", accept = "image/*" }: MediaUploadProps) {
+export function MediaUpload({
+  value,
+  onChange,
+  bucket = "media",
+  accept = "image/*",
+}: MediaUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,7 +90,11 @@ export function MediaUpload({ value, onChange, bucket = "media", accept = "image
       <div className="flex items-center gap-3 rounded-xl border border-line bg-white/4 p-3">
         {isImageUrl(value) ? (
           // eslint-disable-next-line @next/next/no-img-element -- admin-only preview of a just-uploaded file
-          <img src={value} alt="" className="size-14 shrink-0 rounded-lg object-cover" />
+          <img
+            src={value}
+            alt=""
+            className="size-14 shrink-0 rounded-lg object-cover"
+          />
         ) : (
           <span className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-white/5 font-mono text-[10px] uppercase text-subtle">
             file
@@ -158,7 +173,11 @@ interface MultiImageUploadProps {
 }
 
 /** Multi-image picker for project galleries. */
-export function MultiImageUpload({ value, onChange, bucket = "media" }: MultiImageUploadProps) {
+export function MultiImageUpload({
+  value,
+  onChange,
+  bucket = "media",
+}: MultiImageUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -169,7 +188,9 @@ export function MultiImageUpload({ value, onChange, bucket = "media" }: MultiIma
     setError(null);
     setBusy(true);
     try {
-      const urls = await Promise.all([...files].map((f) => uploadFile(f, bucket)));
+      const urls = await Promise.all(
+        [...files].map((f) => uploadFile(f, bucket)),
+      );
       onChange([...value, ...urls]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed: try again.");
@@ -183,7 +204,10 @@ export function MultiImageUpload({ value, onChange, bucket = "media" }: MultiIma
       {value.length > 0 ? (
         <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {value.map((url, i) => (
-            <div key={`${url}-${i}`} className="group relative aspect-video overflow-hidden rounded-lg border border-line">
+            <div
+              key={`${url}-${i}`}
+              className="group relative aspect-video overflow-hidden rounded-lg border border-line"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element -- admin-only preview of a just-uploaded file */}
               <img src={url} alt="" className="size-full object-cover" />
               <button

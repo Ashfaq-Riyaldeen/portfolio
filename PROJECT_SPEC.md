@@ -17,7 +17,7 @@ A personal portfolio website with an **elite, dark-futuristic, animation-rich de
 
 | Decision | Choice | Why |
 |---|---|---|
-| Content editing | **Custom admin panel** at `/admin` | Full control, one codebase, matches site design, no third-party CMS |
+| Content editing | **Custom admin panel** at `/<configured-admin-prefix>` | Full control, one codebase, matches site design, no third-party CMS |
 | Backend | **Supabase** (free tier) | Postgres database + auth + file storage in one free service |
 | Hosting | **Vercel** (free Hobby tier) | Best-in-class Next.js hosting, auto-deploy from GitHub, $0 |
 | Design direction | **Dark futuristic** | Deep-dark base, glowing gradients, particles, scroll animations |
@@ -66,7 +66,7 @@ A personal portfolio website with an **elite, dark-futuristic, animation-rich de
 │  ├─ Public site  /            (server-rendered, cached, animated) │
 │  ├─ Project pages /projects/[slug]                                │
 │  ├─ Blog pages    /blog/[slug]                                    │
-│  └─ Admin panel  /admin/*     (login-protected, middleware guard) │
+│  └─ Admin panel  /<configured-admin-prefix>/*     (login-protected, middleware guard) │
 └──────────────┬────────────────────────────────────────────────────┘
                │  @supabase/ssr (server-side queries + auth)
 ┌──────────────▼───────────── Supabase (free) ──────────────────────┐
@@ -123,29 +123,29 @@ The public site is a **single scrolling page** of sections (plus detail pages fo
 
 ---
 
-## 7. Admin Panel (`/admin`)
+## 7. Admin Panel (`/<configured-admin-prefix>`)
 
 A private, login-protected dashboard styled to match the site. **Not linked anywhere publicly.**
 
 | Route | Purpose |
 |---|---|
-| `/admin/login` | Email + password sign-in (Supabase Auth) |
-| `/admin` | Dashboard — content counts, unread messages, quick links |
-| `/admin/profile` | Hero + About content: name, roles, taglines, bio (rich text), avatar, resume PDF, social links, contact info |
-| `/admin/sections` | **Visibility toggles + drag-to-reorder** for every section |
-| `/admin/projects` | Full CRUD — cover image, gallery images, YouTube URL, GitHub URL, live URL, tech tags, rich description, featured flag, draft/published |
-| `/admin/education` | CRUD for education entries |
-| `/admin/skills` | CRUD for categories and skills (icon picker, proficiency) |
-| `/admin/experience` | CRUD for work & internships |
-| `/admin/publications` | CRUD for research & publications (+ PDF upload) |
-| `/admin/certifications` | CRUD with certificate image/PDF upload + credential links |
-| `/admin/achievements` | CRUD for awards & achievements |
-| `/admin/coding-profiles` | CRUD for GitHub/LeetCode/etc. profile links |
-| `/admin/blogs` | Write/edit posts with rich-text editor, cover image, tags, publish toggle |
-| `/admin/testimonials` | CRUD for testimonials |
-| `/admin/extras` | Volunteering, gallery, languages, services, FAQ, stats counters |
-| `/admin/messages` | Inbox for contact-form submissions (read/unread, delete) |
-| `/admin/settings` | Site title, SEO meta description, OG image, accent color, favicon |
+| `/<configured-admin-prefix>/login` | Email + password sign-in (Supabase Auth) |
+| `/<configured-admin-prefix>` | Dashboard — content counts, unread messages, quick links |
+| `/<configured-admin-prefix>/profile` | Hero + About content: name, roles, taglines, bio (rich text), avatar, resume PDF, social links, contact info |
+| `/<configured-admin-prefix>/sections` | **Visibility toggles + drag-to-reorder** for every section |
+| `/<configured-admin-prefix>/projects` | Full CRUD — cover image, gallery images, YouTube URL, GitHub URL, live URL, tech tags, rich description, featured flag, draft/published |
+| `/<configured-admin-prefix>/education` | CRUD for education entries |
+| `/<configured-admin-prefix>/skills` | CRUD for categories and skills (icon picker, proficiency) |
+| `/<configured-admin-prefix>/experience` | CRUD for work & internships |
+| `/<configured-admin-prefix>/publications` | CRUD for research & publications (+ PDF upload) |
+| `/<configured-admin-prefix>/certifications` | CRUD with certificate image/PDF upload + credential links |
+| `/<configured-admin-prefix>/achievements` | CRUD for awards & achievements |
+| `/<configured-admin-prefix>/coding-profiles` | CRUD for GitHub/LeetCode/etc. profile links |
+| `/<configured-admin-prefix>/blogs` | Write/edit posts with rich-text editor, cover image, tags, publish toggle |
+| `/<configured-admin-prefix>/testimonials` | CRUD for testimonials |
+| `/<configured-admin-prefix>/extras` | Volunteering, gallery, languages, services, FAQ, stats counters |
+| `/<configured-admin-prefix>/messages` | Inbox for contact-form submissions (read/unread, delete) |
+| `/<configured-admin-prefix>/settings` | Site title, SEO meta description, OG image, accent color, favicon |
 
 **Admin UX details**
 

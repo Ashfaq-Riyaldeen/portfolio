@@ -24,7 +24,9 @@
     "open-source:prepare": "node --experimental-strip-types scripts/prepare-open-source-update.mjs",
     "test:open-source:migration": "node --experimental-strip-types tests/open-source-migration.test.mjs",
     "certifications:prepare": "node --experimental-strip-types scripts/prepare-certifications-update.mjs",
-    "test:certifications:migration": "node --experimental-strip-types tests/certifications-migration.test.mjs"
+    "test:certifications:migration": "node --experimental-strip-types tests/certifications-migration.test.mjs",
+    "test:admin-session": "node --experimental-strip-types tests/admin-session.test.mjs",
+    "test:admin-session:migration": "node --experimental-strip-types tests/admin-session-migration.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

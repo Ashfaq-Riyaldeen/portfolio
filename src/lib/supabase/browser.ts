@@ -1,12 +1,15 @@
-import { createBrowserClient } from "@supabase/ssr";
-
-/**
- * Browser-side Supabase client for the admin area. Shares the auth cookies
- * set at login, so uploads to Storage run as the signed-in admin.
- */
+import { createClient } from "@supabase/supabase-js";
+// This client transfers scoped uploads only; admin auth tokens remain HttpOnly.
 export function createSupabaseBrowserClient() {
-  return createBrowserClient(
+  return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+      },
+    },
   );
 }

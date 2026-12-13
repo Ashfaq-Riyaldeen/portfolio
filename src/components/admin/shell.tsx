@@ -1,8 +1,16 @@
 "use client";
 
-import { ExternalLink, Inbox, LayoutDashboard, Layers, LogOut, Settings } from "lucide-react";
+import {
+  ExternalLink,
+  Inbox,
+  LayoutDashboard,
+  Layers,
+  LogOut,
+  Settings,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AdminActivity } from "./session-activity";
 import { cn } from "@/lib/utils";
 
 const MANAGE_NAV = [
@@ -34,20 +42,27 @@ const CONTENT_NAV = [
 ];
 
 interface AdminShellProps {
+  basePath: string;
   email: string;
   signOutAction: () => Promise<void>;
   children: React.ReactNode;
 }
 
 /** Sidebar layout for the admin panel — top bar on mobile, rail on desktop. */
-export function AdminShell({ email, signOutAction, children }: AdminShellProps) {
+export function AdminShell({
+  basePath,
+  email,
+  signOutAction,
+  children,
+}: AdminShellProps) {
   const pathname = usePathname();
 
   return (
     <div className="min-h-dvh lg:flex">
+      <AdminActivity basePath={basePath} />
       <aside className="border-b border-line bg-surface/40 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-5 py-4 lg:px-6 lg:py-7">
-          <Link href="/admin" className="flex items-center gap-2">
+          <Link href={basePath} className="flex items-center gap-2">
             <span className="font-display text-lg font-bold">
               <span className="text-gradient">AR</span>
               <span className="text-secondary">.</span>
@@ -83,11 +98,13 @@ export function AdminShell({ email, signOutAction, children }: AdminShellProps) 
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-y-auto lg:px-4 lg:pb-4">
           {MANAGE_NAV.map(({ href, label, icon: Icon }) => {
             const active =
-              href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+              href === "/admin"
+                ? pathname === basePath
+                : pathname.startsWith(href.replace("/admin", basePath));
             return (
               <Link
                 key={href}
-                href={href}
+                href={href.replace("/admin", basePath)}
                 className={cn(
                   "flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                   active
@@ -109,7 +126,7 @@ export function AdminShell({ email, signOutAction, children }: AdminShellProps) 
             return (
               <Link
                 key={href}
-                href={href}
+                href={href.replace("/admin", basePath)}
                 className={cn(
                   "shrink-0 rounded-xl px-3.5 py-2 text-sm transition-colors",
                   active
@@ -124,7 +141,10 @@ export function AdminShell({ email, signOutAction, children }: AdminShellProps) 
         </nav>
 
         <div className="hidden border-t border-line px-6 py-4 lg:block">
-          <p className="truncate font-mono text-[11px] text-subtle" title={email}>
+          <p
+            className="truncate font-mono text-[11px] text-subtle"
+            title={email}
+          >
             {email}
           </p>
         </div>

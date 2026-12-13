@@ -22,7 +22,7 @@ test("open source content preserves contribution evidence and independent visibi
   assert.ok(keys().includes("open-source"));
   content.sections.find(s => s.key === "open-source").visible = false;
   assert.ok(!keys().includes("open-source"));
-  for (const [index, count] of [10, 10, 5].entries()) {
+  for (const [index, count] of [11, 14, 5].entries()) {
     const project = seed.openSourceProjects[index];
     assert.match(project.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.equal((project.description.match(/\/pull\/\d+/g) ?? []).length, count);
@@ -30,7 +30,7 @@ test("open source content preserves contribution evidence and independent visibi
     assert.equal(new URL(project.contributionsUrl).hostname, "github.com");
     assert.ok(project.highlights.length >= 3);
   }
-  for (const [index, pr] of [[0, 461], [2, 42]]) {
+  for (const [index, pr] of [[2, 42]]) {
     assert.match(seed.openSourceProjects[index].description, new RegExp("#" + pr + "[^<]*</a> <strong>Implemented; awaiting"));
   }
 });

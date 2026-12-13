@@ -115,9 +115,13 @@ in the authenticated Supabase SQL Editor **before deploying these code changes**
 It adds the separate collection, published-only public access, three contribution
 records, and a section after Projects while preserving existing section order.
 The revision guard protects later admin edits and deletions on reruns.
-For a fresh database, apply the schema and existing content/admin migrations first,
+For a fresh database, apply the schema and existing content/<configured-admin-prefix> migrations first,
 then this migration. The public key cannot execute schema migrations.
 
 Use `npm run open-source:prepare` to regenerate this SQL from the curated seed.
 Use `npm run dev:content` to review it locally before applying the migration.
 In admin, Open Source Projects manages entries; Sections controls placement.
+
+## Admin access and contribution refresh
+
+Follow [the rollout guide](supabase/OPEN_SOURCE_ADMIN_UPDATE.md) before merging the admin-access PR. The actual admin address is in the ignored local access note. Server configuration and database session policies are required before owner login is available.

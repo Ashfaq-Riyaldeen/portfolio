@@ -1,3 +1,4 @@
+import {adminBasePath} from '@/lib/admin/config';
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +34,7 @@ export default async function CollectionPage({ params }: PageProps) {
           <p className="mt-2 text-sm text-muted">{def.description}</p>
         </div>
         <Link
-          href={`/admin/c/${def.key}/new`}
+          href={`${adminBasePath()}/c/${def.key}/new`}
           className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-all hover:shadow-primary/45"
         >
           <Plus className="size-4" />

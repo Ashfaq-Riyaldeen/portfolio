@@ -1,12 +1,13 @@
+import { adminBasePath, sessionCookieOptions } from "@/lib/admin/config";
 import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 /**
  * Cookie-aware Supabase client for the admin area (server components,
  * server actions, route handlers). Requests run as the signed-in admin,
  * so the database's admin-write policies apply.
  */
-export async function createSupabaseServerClient() {
+export async function createAuthClient() {
   const cookieStore = await cookies();
 
   return createServerClient(
@@ -20,7 +21,10 @@ export async function createSupabaseServerClient() {
         setAll(cookiesToSet) {
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options),
+              cookieStore.set(name, value, {
+                ...sessionCookieOptions(adminBasePath()),
+                ...(options.maxAge === 0 ? { maxAge: 0 } : {}),
+              }),
             );
           } catch {
             // Called from a Server Component, where cookies are read-only.
@@ -30,4 +34,11 @@ export async function createSupabaseServerClient() {
       },
     },
   );
+}
+
+export async function createSupabaseServerClient() {
+  const { requireAdminSession } = await import("@/lib/admin/session");
+  return (
+    await requireAdminSession(Boolean((await headers()).get("next-action")))
+  ).client;
 }
