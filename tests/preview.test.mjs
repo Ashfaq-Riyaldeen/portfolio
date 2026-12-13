@@ -75,6 +75,6 @@ assert.equal((await get(seed.profile.avatarUrl)).status, 200);
 console.log("CV download matches the packaged original; portrait is accessible.");
 
 const admin = await get("/admin", {redirect:"manual"});
-assert.ok([302, 303, 307, 308].includes(admin.status));
-assert.ok(admin.headers.get("location").includes("/admin/login"));
-console.log("Admin: signed-out access redirects to login.");
+assert.equal(admin.status, 404);
+assert.equal(admin.headers.get("location"), null);
+console.log("Admin: legacy address is unavailable.");

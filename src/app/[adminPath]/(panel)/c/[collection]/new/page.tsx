@@ -1,3 +1,4 @@
+import {adminBasePath} from '@/lib/admin/config';
 import { notFound } from "next/navigation";
 import { ItemForm } from "@/components/admin/item-form";
 import { buildDefaults, getCollection } from "@/lib/admin/collections";
@@ -23,7 +24,7 @@ export default async function NewItemPage({ params }: PageProps) {
       id={null}
       fields={def.fields}
       initial={buildDefaults(def.fields)}
-      backHref={`/admin/c/${def.key}`}
+      backHref={`${adminBasePath()}/c/${def.key}`}
       heading={`New ${def.itemLabel}`}
     />
   );

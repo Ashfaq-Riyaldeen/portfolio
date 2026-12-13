@@ -10,7 +10,7 @@ a rebuild or redeployment. The admin status banner confirms whether the site is
 using live database content or a local/fallback snapshot.
 
 - **Live site:** your Vercel URL (or `http://localhost:3000` when running locally)
-- **Admin panel:** add `/admin` to the site URL
+- **Admin panel:** add `/<configured-admin-prefix>` to the site URL
 - Sign in with the email + password you created in Supabase.
 
 ## Daily tasks
@@ -92,7 +92,7 @@ Vercel rebuilds and ships it automatically in ~2 minutes.
 | Forgot the admin password | Supabase dashboard → Authentication → Users → your user → *Send password recovery* (or set a new password there directly). |
 | Admin shows old content, fallback warnings, or a pending section migration | Follow [the SQL repair guide](supabase/ADMIN_REPAIR.md). The single repair file installs both missing database changes and the current content. |
 | Contact form says "wait a minute" | Anti-spam cooldown: one message per visitor per minute. Normal. |
-| Upload fails | Files must be reasonable (<50 MB); check you're still signed in to `/admin`. |
+| Upload fails | Files must be reasonable (<50 MB); check you're still signed in to `/<configured-admin-prefix>`. |
 | Locked out / something broke badly | The site itself keeps working — it never depends on the admin panel being healthy. Ask Claude Code to investigate. |
 
 ## Your accounts (all free tier)

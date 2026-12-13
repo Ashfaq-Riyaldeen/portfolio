@@ -1,0 +1,5 @@
+.portfolio-private/
+.portfolio-preview/
+.portfolio-backups/
+files/
+.env.local

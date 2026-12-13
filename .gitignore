@@ -49,3 +49,6 @@ files/*
 # Local content snapshots and preview artifacts
 /.portfolio-backups/
 /.portfolio-preview/
+
+# Private local admin access note
+/.portfolio-private/

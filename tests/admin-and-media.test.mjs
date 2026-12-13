@@ -11,7 +11,7 @@ import { seed } from "../src/lib/content/seed.ts";
 // Exercise the real server actions/components with isolated framework/DB boundaries.
 // No credentials, network calls, or production writes are used by these tests.
 const require = createRequire(import.meta.url);
-function loadSource(file, mocks, cache = new Map()) {
+export function loadSource(file, mocks, cache = new Map()) {
   file = resolve(file);
   if (cache.has(file)) return cache.get(file);
   const code = ts.transpileModule(readFileSync(file, "utf8"), {
@@ -42,7 +42,7 @@ test("open source detail pages render evidence, metadata and missing-entry 404s"
   const props = { params: Promise.resolve({ slug: project.slug }) };
   const html = renderToStaticMarkup(await page.default(props));
   assert.ok(html.includes(project.title) && html.includes(project.repoUrl));
-  assert.ok(html.includes("#461") && html.includes("awaiting maintainer review/merge"));
+  assert.ok(html.includes("#461") && html.includes("#462") && !html.includes("awaiting maintainer review/merge"));
   assert.ok(html.includes(project.lastVerified));
   assert.equal((await page.generateMetadata(props)).alternates.canonical, "/open-source/" + project.slug);
   assert.deepEqual(await page.generateStaticParams(), [{ slug: project.slug }]);
@@ -77,12 +77,12 @@ test("hero open source CTA follows section availability", async () => {
 
 test("open source admin edits use the declared table, ignore extra fields and publish only authenticated saves", async () => {
   let fixture = actionFixture();
-  let actions = loadSource("src/app/admin/(panel)/c/actions.ts", fixture.mocks);
+  let actions = loadSource("src/app/[adminPath]/(panel)/c/actions.ts", fixture.mocks);
   assert.deepEqual(await actions.saveCollectionItem("open-source-projects", "existing", { title: "Updated", published: false, unrelated: "ignored" }), {});
   assert.deepEqual(fixture.writes[0], { table: "open_source_projects", values: { title: "Updated", published: false } });
   assert.equal(fixture.published(), 1);
   fixture = actionFixture({ signedIn: false });
-  actions = loadSource("src/app/admin/(panel)/c/actions.ts", fixture.mocks);
+  actions = loadSource("src/app/[adminPath]/(panel)/c/actions.ts", fixture.mocks);
   assert.match((await actions.saveCollectionItem("open-source-projects", "existing", { title: "No" })).error, /Not signed in/);
   assert.equal(fixture.writes.length, 0);
 });
@@ -149,27 +149,27 @@ function actionFixture({ signedIn = true, writeError = null, warning } = {}) {
 
 test("admin saves preserve GPA precision and report failed or missing writes without publication", async () => {
   let fixture = actionFixture();
-  let actions = loadSource("src/app/admin/(panel)/c/actions.ts", fixture.mocks);
+  let actions = loadSource("src/app/[adminPath]/(panel)/c/actions.ts", fixture.mocks);
   assert.deepEqual(await actions.saveCollectionItem("stats", "existing", { value: 3.77 }), {});
   assert.equal(fixture.writes[0].values.value, 3.77);
   assert.equal(fixture.published(), 1);
   assert.ok((await actions.saveCollectionItem("stats", "existing", { value: Infinity })).error);
   assert.equal(fixture.writes.length, 1);
   fixture = actionFixture({ writeError: { message: "Record no longer exists" } });
-  actions = loadSource("src/app/admin/(panel)/c/actions.ts", fixture.mocks);
+  actions = loadSource("src/app/[adminPath]/(panel)/c/actions.ts", fixture.mocks);
   assert.match((await actions.saveCollectionItem("stats", "existing", { value: 3.77 })).error, /no longer exists/);
   assert.equal(fixture.published(), 0);
 });
 
 test("signed-out callers cannot save content or layouts; invalid layouts never reach SQL", async () => {
   const fixture = actionFixture({ signedIn: false });
-  const actions = loadSource("src/app/admin/(panel)/c/actions.ts", fixture.mocks);
-  const sections = loadSource("src/app/admin/(panel)/sections/actions.ts", fixture.mocks);
+  const actions = loadSource("src/app/[adminPath]/(panel)/c/actions.ts", fixture.mocks);
+  const sections = loadSource("src/app/[adminPath]/(panel)/sections/actions.ts", fixture.mocks);
   assert.match((await actions.saveCollectionItem("profile", null, { name: "Invalid" })).error, /Not signed in/);
   assert.match((await sections.saveSections([])).error, /Not signed in/);
   assert.equal(fixture.writes.length, 0);
   const owner = actionFixture();
-  const ownerActions = loadSource("src/app/admin/(panel)/sections/actions.ts", owner.mocks);
+  const ownerActions = loadSource("src/app/[adminPath]/(panel)/sections/actions.ts", owner.mocks);
   assert.ok((await ownerActions.saveSections([{key:"about",visible:true,sortOrder:1},{key:"about",visible:false,sortOrder:2}])).error);
   assert.equal(owner.writes.length, 0);
   const layout = [{key:"about",visible:false,sortOrder:1}];

@@ -1,3 +1,4 @@
+import {adminBasePath} from '@/lib/admin/config';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -69,7 +70,7 @@ export default async function AdminDashboard() {
 
       {/* Unread messages call-out */}
       <Link
-        href="/admin/messages"
+        href={`${adminBasePath()}/messages`}
         className={
           unread > 0
             ? "mt-8 block rounded-2xl border border-primary/40 bg-primary/10 p-5 transition-colors hover:bg-primary/15"
@@ -109,25 +110,25 @@ export default async function AdminDashboard() {
       </h2>
       <div className="mt-4 flex flex-wrap gap-3">
         <Link
-          href="/admin/c/projects/new"
+          href={`${adminBasePath()}/c/projects/new`}
           className="rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-shadow hover:shadow-primary/45"
         >
           Add a project
         </Link>
         <Link
-          href="/admin/c/open-source-projects/new"
+          href={`${adminBasePath()}/c/open-source-projects/new`}
           className="glass rounded-xl px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-white/8"
         >
           Add open source project
         </Link>
         <Link
-          href="/admin/profile"
+          href={`${adminBasePath()}/profile`}
           className="glass rounded-xl px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-white/8"
         >
           Edit profile
         </Link>
         <Link
-          href="/admin/sections"
+          href={`${adminBasePath()}/sections`}
           className="glass rounded-xl px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-white/8"
         >
           Manage sections

@@ -4,7 +4,7 @@ import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { saveCollectionItem } from "@/app/admin/(panel)/c/actions";
+import { saveCollectionItem } from "@/app/[adminPath]/(panel)/c/actions";
 import type { FieldDef } from "@/lib/admin/collections";
 import { cn } from "@/lib/utils";
 import { MediaUpload, MultiImageUpload } from "./media-upload";

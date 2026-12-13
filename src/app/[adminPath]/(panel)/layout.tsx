@@ -1,3 +1,4 @@
+import {adminBasePath} from '@/lib/admin/config';
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AdminShell } from "@/components/admin/shell";
@@ -20,14 +21,14 @@ export default async function AdminLayout({
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/admin/login");
+  if (!user) redirect(`${adminBasePath()}/login`);
 
   const contentState = await readContentState(true);
   const previewingSnapshot = contentState.source === "local";
   const usingFallback = contentState.source === "fallback";
 
   return (
-    <AdminShell email={user.email ?? ""} signOutAction={signOut}>
+    <AdminShell basePath={adminBasePath()} email={user.email ?? ""} signOutAction={signOut}>
       {(usingFallback || previewingSnapshot) && (
         <div role="status" className="mb-8 rounded-xl border border-amber-300/30 bg-amber-300/5 p-5 text-sm leading-relaxed text-muted">
           <p className="font-medium text-foreground">The public site is showing the November 2026 content snapshot.</p>

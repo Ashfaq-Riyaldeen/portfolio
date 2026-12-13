@@ -1,3 +1,4 @@
+import {adminBasePath} from '@/lib/admin/config';
 import { notFound } from "next/navigation";
 import { ItemForm } from "@/components/admin/item-form";
 import { getCollection } from "@/lib/admin/collections";
@@ -32,7 +33,7 @@ export default async function EditItemPage({ params }: PageProps) {
       id={id}
       fields={def.fields}
       initial={row as Record<string, unknown>}
-      backHref={`/admin/c/${def.key}`}
+      backHref={`${adminBasePath()}/c/${def.key}`}
       heading={`Edit ${def.itemLabel}`}
       subheading={String(row[def.titleField] ?? "")}
     />
